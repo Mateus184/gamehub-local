@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameHub Local</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="join">
+  <form id="joinForm">
+    <h1>GameHub Local</h1>
+    <p id="joinMsg">Digite um apelido para entrar na sala.</p>
+    <input id="nick" maxlength="24" placeholder="Seu apelido" autocomplete="off" required>
+    <button class="primary">Entrar na sala</button>
+  </form>
+</section>
+
+<main id="room" hidden>
+  <section id="stage">
+    <div id="grid"></div>
+    <div id="bar">
+      <button id="bMic">Microfone</button>
+      <button id="bCam">Câmera</button>
+      <button id="bScreen">Compartilhar tela</button>
+      <button id="bLeave">Sair</button>
+    </div>
+  </section>
+  <aside>
+    <h2>Na sala</h2>
+    <ul id="people"></ul>
+    <div id="hostPanel" hidden>
+      <h2>Convite</h2>
+      <div class="row"><input id="inviteLink" readonly><button id="bCopy">Copiar</button></div>
+      <div class="row"><input id="pubUrl" placeholder="Endereço https público (opcional)"><button id="bPub">Salvar</button></div>
+      <p id="lanHint" class="hint"></p>
+      <button id="bRegen" class="danger">Gerar novo link e remover convidados</button>
+    </div>
+    <h2>Chat</h2>
+    <div id="log"></div>
+    <form id="chatForm" class="row"><input id="msg" maxlength="2000" placeholder="Mensagem" autocomplete="off"><button class="primary">Enviar</button></form>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
